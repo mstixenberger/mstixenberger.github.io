@@ -1,134 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Marco Stixenberger – Personal Webpage</title>
-  <meta name="description" content="Personal webpage of Marco Stixenberger, Engineer with a background in physics, electronics, automation, and DIY projects.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marco Stixenberger — Engineer</title>
+  <meta name="description" content="Marco Stixenberger, engineer with a background in physics, electronics, automation, and DIY projects.">
   <link rel="canonical" href="https://mstixenberger.github.io/">
-
-  <!-- Open Graph / Social preview -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Marco Stixenberger">
-  <meta property="og:description" content="Engineer with a background in physics, electronics, and automation.">
+  <meta property="og:title" content="Marco Stixenberger — Engineer">
+  <meta property="og:description" content="Engineering, experiments and practical technology.">
   <meta property="og:url" content="https://mstixenberger.github.io/">
   <meta property="og:image" content="https://mstixenberger.github.io/profile_picture.jpg">
-
-  <!-- Schema.org structured data for a Person -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Marco Stixenberger",
-    "url": "https://mstixenberger.github.io/",
-    "image": "https://mstixenberger.github.io/profile_picture.jpg",
-    "jobTitle": "Engineer / Test Engineer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Viewpointsystem"
-    },
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Technical University of Vienna"
-    },
-    "sameAs": [
-      "https://github.com/mstixenberger",
-      "https://www.linkedin.com/in/YOUR-LINKEDIN"
-    ]
-  }
+  {"@context":"https://schema.org","@type":"Person","name":"Marco Stixenberger","url":"https://mstixenberger.github.io/","image":"https://mstixenberger.github.io/profile_picture.jpg","jobTitle":"Test Engineer","worksFor":{"@type":"Organization","name":"Viewpointsystem"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Technical University of Vienna"},"sameAs":["https://github.com/mstixenberger"]}
   </script>
-
   <style>
-    body {
-      font-family: 'Arial', sans-serif;
-      font-size: 18px;
-      color: #333;
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      --ink: #172330;
+      --muted: #4b5966;
+      --line: #c9d2db;
+      --accent: #185ba4;
     }
-    h1 {
-      font-size: 2em;
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf1f4; color: var(--ink); }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .shell { max-width: 1000px; margin: auto; padding: 0 34px; background: white; min-height: 100vh; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+    .brand { color: var(--ink); font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; text-decoration: none; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { font-size: .87rem; color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 146px; gap: 30px; align-items: center; padding: 30px 32px; background: #192b3c; color: #fff; border-left: 4px solid #65a3da; }
+    h1 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); line-height: 1.15; margin: 0 0 12px; font-weight: 730; letter-spacing: -.035em; }
+    .role { color: #a9d6ff; font-size: 1.1rem; font-weight: 600; margin: 0 0 12px; }
+    .intro { max-width: 590px; color: #d7e2ec; margin: 0 0 14px; }
+    .portrait { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 65% center; border: 1px solid #668099; }
+    .hero-links a { color: #a9d6ff; font-family: ui-monospace, SFMono-Regular, monospace; font-size: .86rem; }
+    .section { border-top: 1px solid var(--line); padding: 24px 0; }
+    .overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 36px; align-items: start; padding-top: 28px; }
+    #engineering { border-top: 0; padding-top: 0; }
+    .career { border-left: 1px solid var(--line); padding-left: 28px; }
+    #background { border-top: 0; padding-top: 0; }
+    h2 { font-size: 1.3rem; line-height: 1.35; margin: 0 0 19px; letter-spacing: -.025em; display: flex; align-items: center; gap: 10px; }
+    h2::before { content: ''; width: 4px; height: 1.1em; background: var(--accent); flex-shrink: 0; }
+    h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
+    p { margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: 1fr; }
+    .card { padding: 13px 0; border-top: 1px solid var(--line); }
+    .card h3 { margin-bottom: 5px; }
+    .card p, .row p { color: var(--muted); margin: 0; }
+    .columns { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .columns h2 { margin-bottom: 12px; }
+    .columns .row { padding: 8px 0; }
+    .columns .row:first-of-type { padding-top: 0; }
+    .row { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .row:first-of-type { padding-top: 0; }
+    .row:last-child { border-bottom: 0; }
+    .date { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--muted); font-size: .82rem; display: block; margin-top: 4px; }
+    .interests { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { color: var(--muted); background: #f1f4f6; border: 1px solid #d5dee4; padding: 3px 8px; font-size: .9rem; }
+    footer { border-top: 2px solid var(--ink); padding: 15px 0 24px; display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); }
+    @media (max-width: 650px) {
+      .shell { padding: 0 16px; }
+      nav { flex-wrap: wrap; }
+      .nav-links { gap: 8px 14px; }
+      .hero { grid-template-columns: 1fr 94px; gap: 12px; padding: 20px 16px; }
+      .overview { grid-template-columns: 1fr; gap: 0; }
+      .career { border-left: 0; padding-left: 0; }
+      #background { border-top: 1px solid var(--line); padding-top: 24px; }
+      .columns, .grid { grid-template-columns: 1fr; gap: 8px; }
+      .columns { gap: 24px; }
     }
-    h2 {
-      font-size: 1.5em;
-      color: #000000;
-    }
-    img {
-      width: 200px;
-      height: auto;
-      border-radius: 50%;
+    @media (max-width: 480px) {
+      .hero { grid-template-columns: 1fr; }
+      .portrait { grid-row: 1; width: 104px; }
+      .nav-links a { padding: 5px 0; }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <img src="profile_picture.jpg" alt="Profile picture">
-    <h1>Marco Stixenberger</h1>
-  </header>
-
-  <section>
-    <h2>About Me</h2>
-    <p>Hello, I'm Marco and I'm interested in almost everything. Strong passion for DIY stuff.</p>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <ul>
-      <li>Analytical thinking and problem-solving skills</li>
-      <li>Experiment design and -tracking</li>
-      <li>Automating the boring stuff</li>
-      <li>Python programming with a special interest in computer vision and environmental monitoring applications</li>
-      <li>Basics in C programming</li>
-      <li>Electronics, with a special interest in LED illumination</li>
-      <li>Linux as daily driver</li>
-      <li>Raspberry Pi / Arduino for automation, experiment tracking and hardware control</li>
-      <li>FDM 3D printing, some experience with Laser engraving</li>
-      <li>Explaining technical stuff to non-technical people</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Work Experience</h2>
-    <ul>
-      <li>Viewpointsystem, Test Engineer, 2021-present</li>
-      <li>Bosch Engineering, Intern in automotive software engineering, 2018-2019</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <ul>
-      <li>Dipl. Ing. in Physical Energy- and Measurement Engineering, Technical University of Vienna, 2018-2022</li>
-      <li>BSc in Technical Physics, Technical University of Vienna, 2012-2018</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Interests</h2>
-    <ul>
-      <li>Applying automation to everyday life</li>
-      <li>Cameras </li>
-      <li>Robotics</li>
-      <li>Computers and their application as scientific instruments</li>
-      <li>Gardening</li>
-      <li>Astronomy and astrophotography</li>
-      <li>Outdoor activities: mountain hiking, camping, archery</li>
-      <li>Tinkering with self-built hobby CNC machines</li>
-      <li>Distro hopping</li>
-      <li>Scientific breakthroughs and futurism in general</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>What I Want to Learn More About</h2>
-    <ul>
-      <li>Cinematography</li>
-      <li>Hydroponic systems and how to automate agriculture</li>
-      <li>DIY solar power</li>
-      <li>A low-level programming language, potentially Rust</li>
-      <li>PCB design</li>
-      <li>Woodworking</li>
-    </ul>
-  </section>
-
+  <div class="shell">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">mstixenberger</a>
+      <div class="nav-links"><a href="#engineering">Skills</a><a href="#background">Background</a><a href="#interests">Interests</a></div>
+    </nav>
+    <main id="home">
+      <header class="hero">
+        <div>
+          <h1>Marco Stixenberger</h1>
+          <p class="role">Engineering Generalist</p>
+          <p class="intro">Trained in technical physics, I develop measurement and test systems with a focus on computer vision and automation. In my spare time, I work on DIY projects involving electronics, CNC machining, 3D printing and food production.</p>
+          <div class="hero-links"><a href="https://github.com/mstixenberger">github.com/mstixenberger</a></div>
+        </div>
+        <img class="portrait" src="profile_picture.jpg" width="390" height="317" alt="Marco Stixenberger">
+      </header>
+      <div class="overview">
+      <div>
+      <section class="section" id="engineering">
+        <h2>Technical skills</h2>
+        <div class="grid">
+          <article class="card"><h3>Experiment design & experimental physics</h3><p>Designing experiments, selecting measurement methods, data acquisition, data analysis and validation of physical models.</p></article>
+          <article class="card"><h3>Optical metrology & computer vision</h3><p>Camera calibration, geometric measurements, lens and display characterization, image processing and measurement validation.</p></article>
+          <article class="card"><h3>Test & production engineering</h3><p>Automated test and calibration systems, measurement fixtures, instrument control, data acquisition, traceability and quality assurance.</p></article>
+          <article class="card"><h3>Automation & electronics</h3><p>Embedded systems, Raspberry Pi, Arduino, LED illumination and automation of repetitive tasks.</p></article>
+          <article class="card"><h3>Making & prototyping</h3><p>CAD, FDM 3D printing, hobby CNC machines, laser engraving and basic 3D modeling in Blender.</p></article>
+          <article class="card"><h3>Engineering simulation</h3><p>Finite element analysis (FEA), numerical modeling and computational physics.</p></article>
+          <article class="card"><h3>Software development & AI</h3><p>Python, AI-assisted development, agentic workflows, automated testing and verification.</p></article>
+          <article class="card"><h3>Linux & systems</h3><p>Linux administration, self-hosting, scripting and service deployment.</p></article>
+          <article class="card"><h3>Technical communication</h3><p>Technical documentation and explaining engineering concepts to non-specialists.</p></article>
+        </div>
+      </section>
+      </div>
+      <div class="career">
+      <section class="section columns" id="background">
+        <div><h2>Work</h2><article class="row"><h3>Viewpointsystem</h3><p>Test Engineer</p><span class="date">2021 – present</span></article><article class="row"><h3>Bosch Engineering</h3><p>Intern · Automotive software engineering</p><span class="date">2018 – 2019</span></article><article class="row"><h3>Lernquadrat, Vienna</h3><p>Tutor · Mathematics, physics and engineering disciplines</p><span class="date">2016 – 2019</span></article></div>
+        <div><h2>Education</h2><article class="row"><h3>Physical Energy and Measurement Engineering</h3><p>Dipl.-Ing. · TU Wien</p><span class="date">2018 – 2022</span></article><article class="row"><h3>Technical Physics</h3><p>BSc · TU Wien</p><span class="date">2012 – 2018</span></article></div>
+      </section>
+      <section class="section" id="research">
+        <h2>Research contributions</h2>
+        <article class="row"><h3><a href="https://doi.org/10.5162/SMSI2025/B2.2">Avoided mode-crossing in MEMS resonators under different dissipation mechanisms</a></h3><p>Co-author · SMSI 2025</p></article>
+        <article class="row"><h3><a href="https://repositum.tuwien.at/handle/20.500.12708/193978">Quality Factor Modulation in MEMS Resonators by Elastic Wave Interference in the Anchor Region</a></h3><p>Co-author · Transducers 2023</p></article>
+        <article class="row"><h3><a href="https://doi.org/10.34726/hss.2022.83031">Dissipation and fluctuations: Investigation of anchor losses for micromechanical plate resonators</a></h3><p>Diploma thesis · TU Wien, 2022</p></article>
+      </section>
+      <section class="section" id="languages">
+        <h2>Languages</h2>
+        <p>German — Native<br>English — Fluent</p>
+      </section>
+      <section class="section" id="interests">
+        <h2>Other interests</h2>
+        <div class="interests"><span class="tag">Low-tech engineering</span><span class="tag">Gardening</span><span class="tag">Robotics</span><span class="tag">DIY solar power</span><span class="tag">Hydroponics</span><span class="tag">Cameras & imaging</span><span class="tag">Woodworking</span><span class="tag">Hiking & camping</span><span class="tag">Archery</span><span class="tag">Futurism</span></div>
+      </section>
+      </div>
+      </div>
+    </main>
+    <footer><span>Marco Stixenberger</span><a href="https://github.com/mstixenberger">GitHub ↗</a></footer>
+  </div>
 </body>
 </html>
